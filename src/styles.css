@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #121212;
+  --color-surface: #1c1c1e;
+  --color-surface-2: #242426;
+  --color-surface-3: #2c2c2e;
+  --color-primary: #b7aec8;
+  --color-on-primary: #1a1620;
+  --color-primary-container: #3a3544;
+  --color-on-primary-container: #e6e0ec;
+  --color-fg: #e8e6e3;
+  --color-muted: #a6a3a0;
+  --color-faint: #9a9794;
+  --color-line: #2e2e30;
+  --color-stroke: #3a3836;
+  --color-warn: #c9b8a0;
+  --color-warn-bg: #2e2922;
+  --color-danger: #c9a8a4;
+  --color-danger-bg: #2e2423;
+  --font-sans: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "WenQuanYi Zen Hei", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+  outline: none;
+}
+.field:focus {
+  border-color: var(--color-primary);
+}
+.field::placeholder {
+  color: var(--color-faint);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--color-stroke);
+}
+.chip[data-on="true"] {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: transparent;
+}
+
+.btn-primary {
+  height: 3rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+}
+.btn-quiet {
+  height: 3rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.btn-danger {
+  height: 3rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.doc {
+  outline: none;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  min-height: 40vh;
+}
+.doc p {
+  margin: 0 0 0.75rem;
+  min-height: 1.6em;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.doc figure {
+  margin: 0 0 1rem;
+}
+.doc img {
+  width: 100%;
+  display: block;
+  border-radius: 1rem;
+  background: var(--color-surface-3);
+}
+.doc .cap-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.doc .cap-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  padding: 0.35rem 0;
+  outline: none;
+}
+.doc.doc-compact {
+  min-height: 6rem;
+}
+.doc {
+  position: relative;
+}
+.doc.is-empty::before {
+  content: "直接写，图片插在文字中间";
+  color: var(--color-faint);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.safe-top {
+  padding-top: max(0.25rem, var(--inset-top, env(safe-area-inset-top, 0px)));
+}
+.safe-bottom {
+  padding-bottom: var(--inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+.safe-overlay {
+  padding-bottom: max(1rem, var(--inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.sheet-body {
+  padding-bottom: calc(2rem + var(--inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.toast-host {
+  bottom: calc(6rem + var(--inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+.fab {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(5.5rem + var(--inset-bottom, env(safe-area-inset-bottom, 0px)));
+  right: max(1rem, calc(50vw - 16rem + 1rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1 @@
+import{a as e}from"./manage-pages-DWE4X-Lo.js";var t=e;export{t as component};

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1080"/>
+<title>个人信息·遮罩多条</title>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body class="theme-dark">
+<div class="phone">
+  <div class="status-bar"><span>09:18</span><span class="icons">5G · 84% ☑</span></div>
+<div class="app-bar"><button class="icon-btn">←</button><h1 class="">个人信息</h1><button class="icon-btn" aria-label="action">⋮</button></div>
+<div class="content">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+    <span class="lock-badge">🔒 敏感字段已遮罩</span>
+    <span class="sync-pill ok">✓ 已同步到谷歌网盘</span>
+  </div>
+  <div class="field"><div class="field-label">标题</div><div class="field-box edit">家人联系卡</div></div>
+  <div class="entry-summary">
+    <div class="es-title">数值合计</div>
+    <div class="es-row"><span class="k">敏感数值未解锁</span><span class="v">不显示</span></div>
+  </div>
+  <div class="section-title">信息条目 · 共 2 条</div>
+  <div class="entry-card">
+    <div class="entry-head"><span class="entry-idx">条目 1</span><button class="entry-del">删除这条</button></div>
+    <div class="field"><div class="field-label">姓名</div><div class="field-box edit">Jordan Lee</div></div>
+    <div class="field"><div class="field-label">证件号（敏感）</div><div class="field-box"><span class="mask-dots">●●●● ●●●● ●●●● ●●●●</span></div></div>
+    <div class="field"><div class="field-label">手机（敏感）</div><div class="field-box"><span class="mask-dots">●●● ●●●● ●●●●</span></div></div>
+  </div>
+  <div class="entry-card">
+    <div class="entry-head"><span class="entry-idx">条目 2</span><button class="entry-del">删除这条</button></div>
+    <div class="field"><div class="field-label">姓名</div><div class="field-box edit">Alex Chen</div></div>
+    <div class="field"><div class="field-label">证件号（敏感）</div><div class="field-box"><span class="mask-dots">●●●● ●●●● ●●●● ●●●●</span></div></div>
+    <div class="field"><div class="field-label">备用金（敏感 · 数值）</div><div class="field-box"><span class="mask-dots">●●●●</span></div></div>
+  </div>
+  <div class="add-entry">＋ 添加一条</div>
+  <button class="primary-btn" style="margin-top:12px">解锁以查看敏感字段</button>
+  <div class="meta-chips"><span class="meta-chip">分类 · 家庭</span><span class="meta-chip">标签 · 联系</span></div>
+</div>
+
+  <div class="gesture"><span></span></div>
+</div>
+</body>
+</html>
