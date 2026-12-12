@@ -8,13 +8,13 @@ This repository also ships a signed Android release aimed at the 1440×3120, 3.7
 
 ## Download
 
-**[biji-1.0.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v1.0.0/biji-1.0.0-release.apk)**
+**[biji-1.0.1-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v1.0.1/biji-1.0.1-release.apk)**
 
-Release page: [v1.0.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v1.0.0)
+Release page: [v1.0.1](https://github.com/dearbaoba/galaxy-biji/releases/tag/v1.0.1)
 
 | | |
 |---|---|
-| Version | 1.0.0 (`versionCode` 1) |
+| Version | 1.0.1 (`versionCode` 2) |
 | Package | `app.biji` |
 | Minimum Android | 14 (API 34) |
 | Target SDK | 35 |
@@ -51,7 +51,7 @@ Other phones on Android 14 or newer can install it. The same layout just scales 
 
 ## Install
 
-1. Download `biji-1.0.0-release.apk`.
+1. Download `biji-1.0.1-release.apk`.
 2. Open the file.
 3. If Android blocks it, allow installs from the app you downloaded with (Chrome, Files, or your file manager).
 4. Open **笔记**.
