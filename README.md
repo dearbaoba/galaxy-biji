@@ -8,13 +8,13 @@ This repository also ships a signed Android release aimed at the 1440×3120, 3.7
 
 ## Download
 
-**[biji-2.0.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v2.0.0/biji-2.0.0-release.apk)**
+**[biji-2.1.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v2.1.0/biji-2.1.0-release.apk)**
 
-Release page: [v2.0.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v2.0.0)
+Release page: [v2.1.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v2.1.0)
 
 | | |
 |---|---|
-| Version | 2.0.0 (`versionCode` 3) |
+| Version | 2.1.0 (`versionCode` 4) |
 | Package | `app.biji` |
 | Minimum Android | 14 (API 34) |
 | Target SDK | 35 |
@@ -53,7 +53,7 @@ Other phones on Android 14 or newer can install it. The same layout just scales 
 
 2.0.0 is a native Android app. It does not use a WebView. Records are stored in a local SQLite database on the phone. Password records are encrypted with a master password (AES-GCM) and the vault locks when you leave the app.
 
-1. Download `biji-2.0.0-release.apk`.
+1. Download `biji-2.1.0-release.apk`.
 2. Open the file.
 3. If Android blocks it, allow installs from the app you downloaded with (Chrome, Files, or your file manager).
 4. Open **笔记**.
