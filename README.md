@@ -2,19 +2,19 @@
 
 Local-first notes for a phone. The on-device name is **笔记**.
 
-Text, expenses, account passwords, personal profiles, and checklists stay on the device that wrote them. There is no account, no cloud sync, and no income ledger. Empty categories stay off the home filter. Categories and tags sit on a single scrolling row.
+Text, expenses, account passwords, personal profiles, and checklists stay in a local SQLite database. Empty categories stay off the home filter. Categories are not shown. Tags sit on a single scrolling row. Optional Google Drive sync can copy that data to the linked account’s cloud. A plain local folder is not treated as synced.
 
 This repository also ships a signed Android release aimed at the 1440×3120, 3.75× class used by Samsung Galaxy S24 and S25 phones in QHD+.
 
 ## Download
 
-**[biji-2.1.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v2.1.0/biji-2.1.0-release.apk)**
+**[biji-2.2.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v2.2.0/biji-2.2.0-release.apk)**
 
-Release page: [v2.1.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v2.1.0)
+Release page: [v2.2.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v2.2.0)
 
 | | |
 |---|---|
-| Version | 2.1.0 (`versionCode` 4) |
+| Version | 2.2.0 (`versionCode` 5) |
 | Package | `app.biji` |
 | Minimum Android | 14 (API 34) |
 | Target SDK | 35 |
@@ -53,19 +53,23 @@ Other phones on Android 14 or newer can install it. The same layout just scales 
 
 2.0.0 is a native Android app. It does not use a WebView. Records are stored in a local SQLite database on the phone. Password records are encrypted with a master password (AES-GCM) and the vault locks when you leave the app.
 
-1. Download `biji-2.1.0-release.apk`.
-2. Open the file.
+1. Download `biji-2.2.0-release.apk`.
+2. Open the file. If 笔记 is already installed, install over it. Use the same release key so the local database is kept.
 3. If Android blocks it, allow installs from the app you downloaded with (Chrome, Files, or your file manager).
 4. Open **笔记**.
 
-Photos can be inserted from the gallery or the camera. The camera handoff uses a content URI inside the app. It does not request broad storage access.
+Photos can be inserted from the gallery or the camera. The original file bytes are stored. The camera handoff uses a content URI inside the app. It does not request broad storage access.
+
+Pictures can be tapped, pinched to zoom, and saved back to the album as the original file. Empty text blocks are dropped when they lose focus. Long-press the six-dot handle to reorder a block. Checklist boxes are a light outline on the dark card.
+
+To sync: **更多 → 连接谷歌网盘**, then pick the Google account. The status line should read `已同步到云端` plus that account. If the phone will not grant a direct token, choose **我的云端硬盘** in the Drive picker. Do not choose internal storage or Downloads. Password notes stay ciphertext. The vault key is not uploaded.
 
 ## Data
 
 - Ordinary records live in a SQLite database on that device.
 - Password records are encrypted on the device before they are stored. The master password is not saved with the records.
-- Nothing is uploaded.
-- Uninstalling the app deletes the local copy.
+- Google Drive sync is off until an account is linked. Linking uploads notes and original images to that account’s Drive, and pulls newer copies back. A local folder does not count.
+- Uninstalling the app deletes the local copy. The Drive copy remains until you remove it there.
 
 ## Web app
 
@@ -89,7 +93,7 @@ sh android/build-apk.sh
 
 The first build creates `android/release.keystore` if it is missing. Keep that file, and do not commit it. Later updates of the same installed app must be signed with the same key.
 
-The script packs the static web bundle into the APK, zip-aligns it, and signs a release artifact.
+The script builds the native app, zip-aligns it, and signs a release artifact. It does not pack a WebView bundle.
 
 ## License
 
