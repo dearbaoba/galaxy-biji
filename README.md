@@ -8,13 +8,13 @@ This repository also ships a signed Android release aimed at the 1440×3120, 3.7
 
 ## Download
 
-**[biji-1.0.1-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v1.0.1/biji-1.0.1-release.apk)**
+**[biji-2.0.0-release.apk](https://github.com/dearbaoba/galaxy-biji/releases/download/v2.0.0/biji-2.0.0-release.apk)**
 
-Release page: [v1.0.1](https://github.com/dearbaoba/galaxy-biji/releases/tag/v1.0.1)
+Release page: [v2.0.0](https://github.com/dearbaoba/galaxy-biji/releases/tag/v2.0.0)
 
 | | |
 |---|---|
-| Version | 1.0.1 (`versionCode` 2) |
+| Version | 2.0.0 (`versionCode` 3) |
 | Package | `app.biji` |
 | Minimum Android | 14 (API 34) |
 | Target SDK | 35 |
@@ -51,7 +51,9 @@ Other phones on Android 14 or newer can install it. The same layout just scales 
 
 ## Install
 
-1. Download `biji-1.0.1-release.apk`.
+2.0.0 is a native Android app. It does not use a WebView. Records are stored in a local SQLite database on the phone. Password records are encrypted with a master password (AES-GCM) and the vault locks when you leave the app.
+
+1. Download `biji-2.0.0-release.apk`.
 2. Open the file.
 3. If Android blocks it, allow installs from the app you downloaded with (Chrome, Files, or your file manager).
 4. Open **笔记**.
@@ -60,9 +62,9 @@ Photos can be inserted from the gallery or the camera. The camera handoff uses a
 
 ## Data
 
-- Ordinary records live in the app’s local storage on that device.
-- Password records are encrypted on the device before they are stored. The master password is not saved in the record list.
-- Nothing is uploaded. The in-app line “未连接谷歌网盘” means Google Drive sync is not connected.
+- Ordinary records live in a SQLite database on that device.
+- Password records are encrypted on the device before they are stored. The master password is not saved with the records.
+- Nothing is uploaded.
 - Uninstalling the app deletes the local copy.
 
 ## Web app
